@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARDART - L'art qui vit avec vous</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuration Tailwind & Styles personnalisés -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'zoom-in': 'zoomIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Cacher la scrollbar mais garder le scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .view-section { display: none; }
+        .view-section.active { display: flex; }
+        
+        /* Transitions douces */
+        .transition-all-fast { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="min-h-screen bg-[#FDFCFB] text-zinc-900 selection:bg-orange-200">
+
+    <!-- HEADER GLOBAL -->
+    <header class="fixed top-0 w-full bg-[#FDFCFB]/90 backdrop-blur-md z-50 border-b border-zinc-200/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-bold tracking-tighter cursor-pointer flex items-center gap-2 hover:opacity-80 transition-opacity" onclick="navigateTo('home')">
+                <span class="w-8 h-8 bg-zinc-900 text-white flex items-center justify-center rounded-sm">D</span>
+                DARDART
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
+                <button id="nav-gallery" onclick="navigateTo('gallery')" class="transition-colors hover:text-zinc-900 nav-btn">Galerie</button>
+                <button id="nav-collections" onclick="navigateTo('collections')" class="transition-colors hover:text-zinc-900 nav-btn">Collections</button>
+                <button id="nav-abonnements" onclick="navigateTo('abonnements')" class="transition-colors hover:text-zinc-900 nav-btn">Abonnements</button>
+                <button id="nav-pro" onclick="navigateTo('pro')" class="transition-colors flex items-center gap-1.5 hover:text-orange-500 nav-btn">
+                    <i data-lucide="building-2" class="w-4 h-4"></i> Espace Pro
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button onclick="navigateTo('profile')" class="p-1 text-zinc-400 hover:text-zinc-900 transition-colors rounded-full border border-transparent hover:border-zinc-200" title="Mon Avat'art">
+                    <div id="header-avatar-container" class="w-8 h-8 flex items-center justify-center overflow-hidden rounded-full">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                </button>
+                <button class="p-2 text-zinc-400 hover:text-zinc-900 transition-colors relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-indicator" class="hidden absolute top-1 right-1 w-2 h-2 bg-orange-500 rounded-full"></span>
+                </button>
+                <button onclick="navigateTo('studio')" class="hidden md:flex items-center gap-2 bg-zinc-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    Créer mon œuvre
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ZONE DE CONTENU DYNAMIQUE -->
+    <main id="app-container" class="pt-20 min-h-screen flex flex-col">
+
+        <!-- ============================================== -->
+        <!-- VUE 1 : HOMEPAGE -->
+        <!-- ============================================== -->
+        <div id="view-home" class="view-section active flex-1 flex-col animate-fade-in">
+            <section class="relative flex items-center justify-center min-h-[80vh] px-6 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#FDFCFB] z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1542226601-bc82e276ae0a?auto=format&fit=crop&q=80&w=2000" alt="Art Gallery Background" class="w-full h-full object-cover opacity-20" />
+                </div>
+                
+                <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-100 border border-zinc-200 text-sm font-medium text-zinc-600 mb-4">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-orange-500"></i>
+                        La révolution artistique
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-medium tracking-tighter text-zinc-900 leading-[1.1]">
+                        L'art qui vit <br/><span class="text-zinc-400">avec vous.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-zinc-500 max-w-2xl mx-auto font-light">
+                        Devenez le créateur. Générez des œuvres d'art uniques, recevez-les chez vous dans des cadres d'exception.
+                    </p>
+                    <div class="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="navigateTo('studio')" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-zinc-900 text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-zinc-800 transition-transform hover:scale-105 shadow-xl">
+                            <i data-lucide="wand-2" class="w-5 h-5"></i> Créer mon œuvre
+                        </button>
+                        <button onclick="navigateTo('collections')" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-zinc-900 border border-zinc-200 px-8 py-4 rounded-full text-lg font-medium hover:bg-zinc-50 transition-colors shadow-sm">
+                            Explorer les collections
+                        </button>
+                    </div>
+                    <p class="text-sm font-medium text-zinc-400 uppercase tracking-widest pt-12">
+                        Crée. Signe. Expose. Vends.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-24 bg-white px-6 border-t border-zinc-100">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-4xl font-bold tracking-tight mb-4">La Galerie</h2>
+                            <p class="text-xl text-zinc-500">Découvrez les dernières créations de la communauté.</p>
+                        </div>
+                        <button onclick="navigateTo('gallery')" class="text-orange-500 font-bold hover:text-orange-600 flex items-center gap-2">
+                            Voir tout <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="home-gallery-grid">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 2 : AI STUDIO -->
+        <!-- ============================================== -->
+        <div id="view-studio" class="view-section flex-1 flex-col md:flex-row max-w-[1600px] w-full mx-auto animate-fade-in">
+            <div class="w-full md:w-[400px] lg:w-[450px] p-6 md:p-10 border-r border-zinc-200 bg-white flex flex-col h-[calc(100vh-5rem)] overflow-y-auto shrink-0 z-10 no-scrollbar">
+                <h2 class="text-2xl font-bold tracking-tight mb-2">AI Studio</h2>
+                <p class="text-zinc-500 text-sm mb-8">Décrivez votre vision en langage naturel. L'IA se charge du reste.</p>
+
+                <div class="space-y-6 flex-1">
+                    <div class="flex p-1 bg-zinc-100 rounded-lg">
+                        <button class="flex-1 py-2 text-sm font-medium bg-white shadow-sm rounded-md transition-all">Texte → Image</button>
+                        <button class="flex-1 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 transition-all">Image → Image</button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-zinc-900">Votre inspiration</label>
+                        <textarea id="prompt-input" oninput="checkPrompt()" placeholder="Un paysage abstrait aux tons bleus et dorés, style peinture moderne..." class="w-full h-32 p-4 bg-zinc-50 border border-zinc-200 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-zinc-900/10 focus:border-zinc-900 transition-all shadow-inner"></textarea>
+                    </div>
+
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Suggestions Rapides</span>
+                        <div class="flex flex-wrap gap-2" id="prompt-suggestions">
+                            <!-- Rempli par JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-zinc-100 mt-auto">
+                    <button id="btn-generate" onclick="handleGenerate()" disabled class="w-full py-4 bg-zinc-900 text-white rounded-xl font-medium hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all shadow-lg">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i> Générer (1 crédit)
+                    </button>
+                    <div class="flex justify-between items-center mt-4 px-1">
+                        <p class="text-xs text-zinc-400 font-medium">3 modifications restantes</p>
+                        <button class="text-xs text-orange-500 hover:text-orange-600 font-bold transition-colors">Devenir ARTISTE (illimité)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 bg-zinc-50 p-6 md:p-10 flex flex-col h-[calc(100vh-5rem)] overflow-y-auto relative no-scrollbar">
+                <div class="flex items-center justify-between mb-8 relative z-10">
+                    <h3 class="font-medium text-zinc-900">Vos propositions</h3>
+                    <span class="text-sm text-zinc-500 bg-white/50 px-3 py-1 rounded-full backdrop-blur-sm">Choisissez celle qui vous ressemble</span>
+                </div>
+
+                <!-- Etat Initial -->
+                <div id="studio-empty" class="flex-1 relative overflow-hidden rounded-3xl border border-dashed border-zinc-300 flex items-center justify-center">
+                    <div class="absolute inset-0 p-10 grid grid-cols-1 sm:grid-cols-2 gap-6 opacity-40 pointer-events-none blur-[2px]">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=400&q=80" class="rounded-2xl aspect-square object-cover w-full h-full" alt="" />
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&q=80" class="rounded-2xl aspect-square object-cover w-full h-full" alt="" />
+                        <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=400&q=80" class="rounded-2xl aspect-square object-cover w-full h-full" alt="" />
+                        <img src="https://images.unsplash.com/photo-1506815444479-bfdb1e967123?auto=format&fit=crop&w=400&q=80" class="rounded-2xl aspect-square object-cover w-full h-full" alt="" />
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center p-8 bg-white/80 backdrop-blur-md rounded-3xl shadow-sm border border-zinc-100 mx-4 text-center">
+                        <div class="w-20 h-20 bg-white shadow-xl rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="image" class="w-10 h-10 text-zinc-800"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-zinc-800 mb-2">L'espace créatif est prêt.</p>
+                        <p class="text-base text-zinc-600 max-w-md">Saisissez un prompt à gauche et cliquez sur Générer pour voir apparaître vos 4 variantes uniques.</p>
+                    </div>
+                </div>
+
+                <!-- Etat Chargement -->
+                <div id="studio-loading" class="hidden flex-1 flex-col items-center justify-center relative z-10">
+                    <div class="w-16 h-16 border-4 border-zinc-200 border-t-zinc-900 rounded-full animate-spin mb-6"></div>
+                    <p class="text-zinc-600 font-medium bg-white/80 px-4 py-2 rounded-full shadow-sm backdrop-blur-md">L'IA compose votre œuvre...</p>
+                </div>
+
+                <!-- Etat Résultats -->
+                <div id="studio-results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-6 pb-10 relative z-10">
+                    <!-- Rempli par JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 2.5 : AVAT'ART -->
+        <!-- ============================================== -->
+        <div id="view-avatart" class="view-section flex-1 items-center justify-center bg-zinc-900 text-white p-6 animate-zoom-in">
+            <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="hidden lg:flex flex-col items-center gap-6 opacity-80">
+                    <div class="w-64 h-64 rounded-xl overflow-hidden shadow-2xl">
+                        <img id="avatart-preview-img" src="" alt="Votre Oeuvre" class="w-full h-full object-cover" />
+                    </div>
+                    <p class="text-sm text-zinc-400 tracking-widest uppercase">Votre première création</p>
+                </div>
+
+                <div class="flex flex-col gap-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-sm font-bold mb-6">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Moment UX Clé
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
+                            Vous êtes maintenant <br/> un artiste DARDART.
+                        </h2>
+                        <p class="text-lg text-zinc-400">Chaque compte est associé à un nom d'artiste, un avatar visuel généré par IA et une signature officielle.</p>
+                    </div>
+
+                    <div class="space-y-8 bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-md">
+                        <div class="space-y-3">
+                            <label class="text-sm font-medium text-orange-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs">1</span>
+                                Proposition automatique & Nom d'artiste
+                            </label>
+                            <input id="input-artist-name" type="text" oninput="updateArtistName()" placeholder="Ex: Luma_01" class="w-full p-4 bg-black/20 border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors" />
+                            <div class="flex gap-2 mt-2" id="suggested-names">
+                                <!-- Rempli par JS -->
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-sm font-medium text-orange-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs">2</span>
+                                Avatar IA (Avat'Art)
+                            </label>
+                            <p class="text-xs text-zinc-400 mb-2">Abstrait, signature graphique, portrait stylisé ou symbole artistique.</p>
+                            <div class="flex items-center gap-6">
+                                <div class="w-20 h-20 rounded-full bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center shrink-0" id="avatar-container">
+                                    <i data-lucide="user" class="w-8 h-8 text-zinc-600"></i>
+                                </div>
+                                <button id="btn-generate-avatar" onclick="handleGenerateAvatar()" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl text-sm font-medium transition-colors disabled:opacity-50 flex items-center gap-2">
+                                    <i data-lucide="palette" class="w-4 h-4"></i> Générer mon Avatar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="signature-preview" class="pt-4 border-t border-white/10 space-y-2 hidden">
+                            <label class="text-sm font-medium text-orange-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs">3</span>
+                                Signature sur l'œuvre
+                            </label>
+                            <p class="text-xs text-zinc-400">Visible sur la fiche et le certificat d'authenticité.</p>
+                            <p class="font-mono text-xl text-white bg-black/30 p-3 rounded-lg border border-white/5 inline-block">
+                                <span id="sig-name"></span> <span class="text-zinc-500 text-sm">— by DARDART</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="btn-complete-avatart" onclick="handleCompleteAvatart()" disabled class="w-full py-5 bg-orange-500 text-white rounded-xl font-bold text-lg hover:bg-orange-600 disabled:bg-zinc-800 disabled:text-zinc-500 transition-all flex items-center justify-center gap-2 shadow-xl">
+                        Signer mon œuvre et continuer <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 3 : MOCKUP & PERSONNALISATION -->
+        <!-- ============================================== -->
+        <div id="view-mockup" class="view-section flex-1 flex-col lg:flex-row max-w-[1600px] w-full mx-auto animate-fade-in">
+            <div class="flex-1 bg-zinc-100 relative min-h-[50vh] lg:min-h-0 flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1600" alt="Intérieur" class="absolute inset-0 w-full h-full object-cover" />
+                <div id="mockup-wall-color" class="absolute inset-0 mix-blend-multiply transition-colors duration-700 bg-transparent"></div>
+                <div class="absolute inset-0 bg-black/10 mix-blend-multiply"></div>
+
+                <div id="mockup-frame" class="relative z-10 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]" style="width: 30%; aspect-ratio: 60/40; padding: 12px; background-color: #111;">
+                    <img id="mockup-img" src="" alt="Votre création" class="w-full h-full object-cover shadow-inner" />
+                    <div id="mockup-reflection" class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 pointer-events-none mix-blend-overlay hidden"></div>
+                </div>
+                
+                <div class="absolute bottom-6 left-6 right-6 flex flex-col gap-4">
+                    <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg self-start flex flex-col gap-3">
+                        <span class="text-xs font-bold text-zinc-800 uppercase px-1">Couleur du mur de projection :</span>
+                        <div class="flex items-center gap-3" id="wall-color-buttons">
+                            <!-- Rempli par JS -->
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg text-sm font-medium">
+                            Preview Dynamique • Mockup en situation
+                        </div>
+                        <button class="bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white transition-colors flex items-center gap-2 text-sm font-bold">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i> Zoom HD
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-[450px] xl:w-[500px] bg-white border-l border-zinc-200 flex flex-col h-[calc(100vh-5rem)] overflow-y-auto no-scrollbar">
+                <div class="p-8 space-y-10 flex-1">
+                    <!-- Formats -->
+                    <div class="space-y-4">
+                        <h3 class="font-medium text-lg flex items-center justify-between">Sélection de taille <span class="text-sm font-normal text-zinc-500">Étape 1/4</span></h3>
+                        <div class="grid grid-cols-2 gap-3" id="options-sizes"></div>
+                    </div>
+
+                    <!-- Certificat -->
+                    <div class="p-6 border border-orange-200 rounded-2xl bg-orange-50/50 mt-4">
+                        <div class="flex items-center gap-3 text-orange-600 mb-2">
+                            <i data-lucide="award" class="w-5 h-5"></i> <h2 class="font-semibold text-base">Identité & Certificat</h2>
+                        </div>
+                        <p class="text-xs text-zinc-600 mb-4">Le jumeau numérique a été généré pour ce format.</p>
+                        <div class="bg-white border border-orange-100 p-3 rounded-xl shadow-sm space-y-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-zinc-500">Série N°</span> <span id="cert-serial" class="font-mono font-bold text-zinc-900"></span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-zinc-500">Avat'art</span> 
+                                <span class="font-bold text-zinc-900"><span id="cert-artist"></span> <span class="font-normal text-zinc-500 text-[10px]">— by DARDART</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supports -->
+                    <div class="space-y-4">
+                        <h3 class="font-medium text-lg flex items-center justify-between">Supports <span class="text-sm font-normal text-zinc-500">Étape 2/4</span></h3>
+                        <div class="space-y-2" id="options-supports"></div>
+                    </div>
+
+                    <!-- Finitions & Encadrement -->
+                    <div class="space-y-4">
+                        <h3 class="font-medium text-lg flex items-center justify-between">Finitions <span class="text-sm font-normal text-zinc-500">Étape 3/4</span></h3>
+                        <div class="grid grid-cols-2 gap-3 mb-3" id="options-finishes"></div>
+                        <div class="space-y-2" id="options-frames"></div>
+                    </div>
+
+                    <!-- Statut & CGU -->
+                    <div class="space-y-4 pt-4 border-t border-zinc-100">
+                        <h3 class="font-medium text-lg flex items-center justify-between">Statut & Visibilité <span class="text-sm font-normal text-zinc-500">Étape 4/4</span></h3>
+                        <div class="grid grid-cols-1 gap-3" id="options-visibility"></div>
+
+                        <div class="bg-zinc-900 text-white p-5 rounded-2xl mt-6 relative overflow-hidden shadow-lg border border-zinc-800">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 transform translate-x-4 -translate-y-4">
+                                <i data-lucide="shield-check" class="w-32 h-32"></i>
+                            </div>
+                            <div class="relative z-10 space-y-3">
+                                <div class="flex items-center gap-2 font-bold text-orange-400">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i> Clause CGU à prévoir
+                                </div>
+                                <p class="text-xs text-zinc-300 leading-relaxed">
+                                    Les œuvres générées via la plateforme sont co-créées avec DARDART, hébergées et exploitées par DARDART. L'utilisateur accorde à DARDART une <strong>licence large non exclusive</strong> — plus safe juridiquement et commercialement.
+                                </p>
+                                <div class="h-px w-full bg-white/10 my-2"></div>
+                                <p class="text-xs text-zinc-400 font-medium">Le jumeau numérique devient la preuve d'existence, la base juridique et la référence d'exploitation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 border-t border-zinc-200 bg-zinc-50 mt-auto shrink-0">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-zinc-600 font-medium">Total (Livraison incluse)</span>
+                        <span id="mockup-price" class="text-2xl font-bold">129€</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="navigateTo('studio')" class="px-6 py-4 bg-white border border-zinc-200 text-zinc-900 rounded-xl font-medium hover:bg-zinc-50 transition-colors">Retour</button>
+                        <button onclick="handleCheckout()" class="flex-1 py-4 bg-zinc-900 text-white rounded-xl font-medium hover:bg-zinc-800 transition-transform hover:scale-[1.02] flex items-center justify-center gap-2 shadow-xl">
+                            Passer la commande <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 4 : GALERIE COMMUNAUTAIRE -->
+        <!-- ============================================== -->
+        <div id="view-gallery" class="view-section flex-1 bg-white max-w-[1600px] w-full mx-auto p-6 md:p-12 animate-fade-in flex-col">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Gallery Hub</h1>
+                    <p class="text-xl text-zinc-500">Découvrez, inspirez-vous, et créez à partir des œuvres de la communauté.</p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button class="px-5 py-2 rounded-full border border-zinc-200 font-medium hover:bg-zinc-50 flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4 text-orange-500"></i> Les plus aimés
+                    </button>
+                    <button class="px-5 py-2 rounded-full bg-zinc-900 text-white font-medium hover:bg-zinc-800 shadow-lg flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Dernières créations
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="gallery-grid">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 5 : COLLECTIONS -->
+        <!-- ============================================== -->
+        <div id="view-collections" class="view-section flex-1 bg-[#FDFCFB] max-w-[1600px] w-full mx-auto p-6 md:p-12 animate-fade-in flex-col">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Parcourez nos univers</h1>
+                <p class="text-xl text-zinc-500">Explorez par intention, par style ou par ambiance pour déclencher votre processus de création.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="collections-grid">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 6 : ABONNEMENTS -->
+        <!-- ============================================== -->
+        <div id="view-abonnements" class="view-section flex-1 bg-[#FDFCFB] max-w-[1600px] w-full mx-auto p-6 md:p-12 animate-fade-in flex-col">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Crée. Signe. Expose.</h1>
+                <p class="text-xl text-zinc-500">Tu ne viens pas juste acheter une impression. Tu viens créer une œuvre. <br /> Découvrez nos formules pour devenir un véritable artiste DARDART.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto" id="abonnements-grid">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 7 : ESPACE PRO -->
+        <!-- ============================================== -->
+        <div id="view-pro" class="view-section flex-1 bg-[#FDFCFB] max-w-[1600px] w-full mx-auto animate-fade-in flex-col pb-20">
+            <div class="bg-zinc-900 text-white p-12 lg:px-24 rounded-b-[3rem] shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover" alt="Bureau" />
+                </div>
+                <div class="max-w-4xl mx-auto text-center relative z-10 py-12">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-bold text-orange-400 mb-6 shadow-sm backdrop-blur-md">
+                        <i data-lucide="building-2" class="w-4 h-4"></i> DARDART Studio+
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Sublimez vos projets avec l'art génératif.</h1>
+                    <p class="text-xl text-zinc-300 font-light max-w-2xl mx-auto">Architectes, décorateurs, hôteliers, promoteurs : intégrez des œuvres uniques, sur-mesure et certifiées dans vos espaces.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-24 mt-16 grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Avantages -->
+                <div class="space-y-10" id="pro-features">
+                    <!-- Rempli par JS pour propreté -->
+                </div>
+
+                <!-- Formulaire -->
+                <div class="bg-white border border-zinc-200 p-8 md:p-10 rounded-3xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-2">Créer un compte Studio+</h3>
+                    <p class="text-zinc-500 mb-8 text-sm">Remplissez ce formulaire pour accéder à vos avantages professionnels.</p>
+                    <form class="space-y-5" onsubmit="event.preventDefault(); alert('Demande envoyée !');">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-zinc-700">Nom de l'entreprise *</label>
+                            <input type="text" placeholder="Ex: Studio Architecture..." class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" required />
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-zinc-700">Numéro de SIRET *</label>
+                                <input type="text" placeholder="14 chiffres" class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" required />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-zinc-700">TVA Intracom. (Optionnel)</label>
+                                <input type="text" placeholder="FR..." class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-zinc-700">Email professionnel *</label>
+                            <input type="email" placeholder="contact@votre-entreprise.com" class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" required />
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-orange-500 text-white rounded-xl font-bold text-lg hover:bg-orange-600 transition-transform hover:scale-[1.02] mt-4 shadow-lg flex justify-center items-center gap-2">
+                            Demander mon accès Pro <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <p class="text-xs text-center text-zinc-400 mt-4">Votre demande sera traitée par notre équipe dans les 24h ouvrées.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VUE 8 : PROFIL ARTISTE -->
+        <!-- ============================================== -->
+        <div id="view-profile" class="view-section flex-1 bg-[#FDFCFB] max-w-[1600px] w-full mx-auto animate-fade-in flex-col pb-20">
+            <!-- Header Profil -->
+            <div class="bg-zinc-900 text-white p-12 lg:px-24 rounded-b-[3rem] shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 mix-blend-overlay pointer-events-none">
+                    <img src="https://images.unsplash.com/photo-1549887534-1541e9326642?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover" alt="" />
+                </div>
+                <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 relative z-10">
+                    <div class="w-32 h-32 rounded-full border-4 border-white/10 overflow-hidden bg-zinc-800 flex items-center justify-center shrink-0 shadow-2xl relative group">
+                        <img id="profile-avatar-img" src="" class="w-full h-full object-cover hidden" alt="Avat'Art" />
+                        <i id="profile-avatar-icon" data-lucide="user" class="w-12 h-12 text-zinc-500"></i>
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer">
+                            <span class="text-xs font-bold uppercase">Modifier</span>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h1 id="profile-artist-name" class="text-4xl font-bold mb-2 tracking-tight">Artiste Inconnu</h1>
+                        <p class="text-zinc-400 font-mono text-sm mb-4 flex items-center justify-center md:justify-start gap-2">
+                           Membre DARDART • <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded-md">Abonnement ARTISTE</span>
+                        </p>
+                        <p class="text-zinc-300 text-sm max-w-lg mb-6 italic border-l-2 border-orange-500 pl-3">
+                            "Bio (option V2) : Racontez votre parcours, votre inspiration et l'histoire derrière votre identité d'artiste sur DARDART."
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm border border-white/5">
+                                <span id="profile-artworks-count" class="block text-2xl font-bold">0</span>
+                                <span class="text-xs text-zinc-400 uppercase tracking-wider">Créations</span>
+                            </div>
+                            <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm border border-white/5">
+                                <span class="block text-2xl font-bold">12</span>
+                                <span class="text-xs text-zinc-400 uppercase tracking-wider">Abonnés</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shrink-0 mt-6 md:mt-0">
+                        <button onclick="navigateTo('studio')" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full transition-all flex items-center gap-2 shadow-lg hover:shadow-orange-500/25 hover:scale-105">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i> Nouvelle Création
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-24 mt-8">
+                <div class="flex gap-6 border-b border-zinc-200 mb-8">
+                    <button onclick="setProfileTab('historique')" id="tab-historique" class="pb-4 text-sm font-bold flex items-center gap-2 transition-colors border-b-2 border-zinc-900 text-zinc-900">
+                        <i data-lucide="grid" class="w-4 h-4"></i> Historique & Créations
+                    </button>
+                    <button onclick="setProfileTab('commandes')" id="tab-commandes" class="pb-4 text-sm font-bold flex items-center gap-2 transition-colors border-b-2 border-transparent text-zinc-500 hover:text-zinc-900">
+                        <i data-lucide="package" class="w-4 h-4"></i> Suivi Commandes
+                    </button>
+                </div>
+
+                <div id="profile-content-historique">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">Vos Jumeaux Numériques</h2>
+                        <span class="text-sm font-medium text-zinc-500 flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Sauvegarde des visuels HD
+                        </span>
+                    </div>
+                    <div id="profile-artworks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+
+                <div id="profile-content-commandes" class="hidden">
+                    <h2 class="text-2xl font-bold text-zinc-900 tracking-tight mb-8">Suivi commande en temps réel</h2>
+                    <div id="profile-orders-list" class="space-y-4">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        // --- ETAT DE L'APPLICATION ---
+        const state = {
+            currentStep: 'home',
+            prompt: '',
+            generatedImages: [],
+            selectedImage: null,
+            artistName: '',
+            avatarImg: null,
+            serialNumber: '',
+            
+            // Personnalisation
+            size: '60x40',
+            support: 'Acrylic print',
+            finish: 'Mat',
+            frame: 'Encadré - Bois Noir',
+            wallColor: 'transparent',
+            visibility: 'Privée',
+            
+            artworks: [],
+            profileTab: 'historique'
+        };
+
+        // --- DONNÉES FIXES ---
+        const config = {
+            sizes: [
+                { id: '40x40', label: 'Carré S', desc: '40 x 40 cm', price: '89€' },
+                { id: '60x40', label: 'Classique', desc: '60 x 40 cm', price: '129€' },
+                { id: '60x60', label: 'Carré M', desc: '60 x 60 cm', price: '149€' },
+                { id: '90x60', label: 'Grand', desc: '90 x 60 cm', price: '199€' },
+                { id: '100x100', label: 'Carré XL', desc: '100 x 100 cm', price: '249€' },
+                { id: '120x60', label: 'Panoramique', desc: '120 x 60 cm', price: '279€' }
+            ],
+            supports: ['Acrylic print', 'Acrylic print on metal', 'Photo board'],
+            finishes: ['Mat', 'Brillant'],
+            frames: ['Non encadré', 'Encadré - Bois Noir', 'Encadré - Chêne'],
+            wallColors: [
+                { name: 'Original', hex: 'transparent' },
+                { name: 'Terracotta', hex: '#7c2d12' },
+                { name: 'Bleu Nuit', hex: '#1e3a8a' },
+                { name: 'Vert Sauge', hex: '#14532d' },
+                { name: 'Gris Charbon', hex: '#3f3f46' }
+            ],
+            visibilityOptions: [
+                { id: 'Privée', desc: 'Visible uniquement par vous (par défaut)', icon: 'lock', color: 'zinc' },
+                { id: 'Publiable', desc: 'Visible dans la galerie DARDART (opt-in)', icon: 'globe', color: 'orange' }
+            ],
+            suggestedNames: ["Luma_01", "Atelier Nova", "Studio_X"]
+        };
+
+        // --- NAVIGATION ---
+        function navigateTo(step) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`view-${step}`);
+            if(target) target.classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-zinc-900', 'font-bold', 'text-orange-500');
+                btn.classList.add('text-zinc-600');
+            });
+            const activeNav = document.getElementById(`nav-${step}`);
+            if(activeNav) {
+                activeNav.classList.remove('text-zinc-600');
+                if(step === 'pro') activeNav.classList.add('text-orange-500', 'font-bold');
+                else activeNav.classList.add('text-zinc-900', 'font-bold');
+            }
+
+            state.currentStep = step;
+            window.scrollTo(0, 0);
+            
+            if(step === 'profile') renderProfile();
+        }
+
+        // --- STUDIO IA ---
+        function checkPrompt() {
+            state.prompt = document.getElementById('prompt-input').value;
+            document.getElementById('btn-generate').disabled = state.prompt.trim() === '';
+        }
+
+        function setPromptSuggestion(suggestion) {
+            const input = document.getElementById('prompt-input');
+            input.value = input.value ? input.value + ', ' + suggestion : suggestion;
+            checkPrompt();
+        }
+
+        function handleGenerate() {
+            if (!state.prompt) return;
+            
+            document.getElementById('btn-generate').disabled = true;
+            document.getElementById('btn-generate').innerHTML = `<i data-lucide="refresh-ccw" class="w-5 h-5 animate-spin"></i> Création en cours...`;
+            
+            document.getElementById('studio-empty').classList.add('hidden');
+            document.getElementById('studio-results').classList.add('hidden');
+            document.getElementById('studio-loading').classList.remove('hidden');
+            document.getElementById('studio-loading').classList.add('flex');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                state.generatedImages = [
+                    "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1549887552-cb1071d3e5ca?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1506815444479-bfdb1e967123?auto=format&fit=crop&q=80&w=800"
+                ];
+                
+                document.getElementById('studio-loading').classList.add('hidden');
+                document.getElementById('studio-loading').classList.remove('flex');
+                
+                renderStudioResults();
+                
+                document.getElementById('btn-generate').disabled = false;
+                document.getElementById('btn-generate').innerHTML = `<i data-lucide="sparkles" class="w-5 h-5"></i> Générer (1 crédit)`;
+                lucide.createIcons();
+            }, 3000);
+        }
+
+        function renderStudioResults() {
+            const container = document.getElementById('studio-results');
+            container.innerHTML = state.generatedImages.map((img, i) => `
+                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-zinc-200 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300">
+                    <img src="${img}" alt="Génération ${i}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
+                        <button onclick="handleSelectImage('${img}')" class="w-48 bg-orange-500 text-white px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:scale-105 transition-transform shadow-xl">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i> Valider
+                        </button>
+                        <button onclick="alert('Ouverture des outils de modification...')" class="w-48 bg-white text-zinc-900 px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:scale-105 transition-transform shadow-xl">
+                            <i data-lucide="palette" class="w-5 h-5"></i> Modifier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            container.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function handleSelectImage(imgStr) {
+            state.selectedImage = imgStr;
+            const randomId = Math.floor(Math.random() * 90000) + 10000;
+            state.serialNumber = `DARD-2026-${randomId}`;
+            
+            document.getElementById('cert-serial').textContent = state.serialNumber;
+            document.getElementById('mockup-img').src = imgStr;
+            document.getElementById('avatart-preview-img').src = imgStr;
+
+            if (state.artistName && state.avatarImg) {
+                navigateTo('mockup');
+                updateMockupPreview();
+            } else {
+                navigateTo('avatart');
+            }
+        }
+
+        // --- AVAT'ART ---
+        function updateArtistName() {
+            state.artistName = document.getElementById('input-artist-name').value;
+            const btn = document.getElementById('btn-complete-avatart');
+            const preview = document.getElementById('signature-preview');
+            
+            btn.disabled = !state.artistName;
+            
+            if(state.artistName) {
+                preview.classList.remove('hidden');
+                document.getElementById('sig-name').textContent = state.artistName;
+            } else {
+                preview.classList.add('hidden');
+            }
+        }
+
+        function setArtistNameQuick(name) {
+            document.getElementById('input-artist-name').value = name;
+            updateArtistName();
+        }
+
+        function handleGenerateAvatar() {
+            const btn = document.getElementById('btn-generate-avatar');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="refresh-ccw" class="w-4 h-4 animate-spin"></i> Génération...`;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                state.avatarImg = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400";
+                
+                document.getElementById('avatar-container').innerHTML = `<img src="${state.avatarImg}" alt="Avatar" class="w-full h-full object-cover" />`;
+                
+                // Update header avatar too
+                const headerAvatar = document.getElementById('header-avatar-container');
+                headerAvatar.innerHTML = `<img src="${state.avatarImg}" alt="Mon Avat'Art" class="w-full h-full object-cover shadow-sm" />`;
+
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="palette" class="w-4 h-4"></i> Regénérer`;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        function handleCompleteAvatart() {
+            document.getElementById('cert-artist').textContent = state.artistName;
+            navigateTo('mockup');
+            updateMockupPreview();
+        }
+
+        // --- MOCKUP & PERSONNALISATION ---
+        function setOption(type, value) {
+            state[type] = value;
+            if(type === 'size') {
+                const sizeObj = config.sizes.find(s => s.id === value);
+                if(sizeObj) document.getElementById('mockup-price').textContent = sizeObj.price;
+            }
+            renderMockupOptions();
+            updateMockupPreview();
+        }
+
+        function updateMockupPreview() {
+            const frameEl = document.getElementById('mockup-frame');
+            const wallEl = document.getElementById('mockup-wall-color');
+            const reflection = document.getElementById('mockup-reflection');
+            
+            // Size
+            let width = '20%';
+            if (state.size.includes('120')) width = '50%';
+            else if (state.size.includes('100')) width = '45%';
+            else if (state.size.includes('90')) width = '40%';
+            else if (state.size.includes('60')) width = '30%';
+            
+            const [w, h] = state.size.split('x');
+            const aspectRatio = `${w}/${h}`;
+            
+            // Frame & Padding
+            const padding = state.frame === 'Non encadré' ? '0' : '12px';
+            let bgColor = 'transparent';
+            if(state.frame === 'Encadré - Bois Noir') bgColor = '#111';
+            if(state.frame === 'Encadré - Chêne') bgColor = '#D4B895';
+
+            // Finish
+            frameEl.style.filter = state.finish === 'Brillant' ? 'contrast(1.05) brightness(1.05)' : 'none';
+            if(state.finish === 'Brillant') reflection.classList.remove('hidden');
+            else reflection.classList.add('hidden');
+
+            frameEl.style.width = width;
+            frameEl.style.aspectRatio = aspectRatio;
+            frameEl.style.padding = padding;
+            frameEl.style.backgroundColor = bgColor;
+
+            // Wall color
+            wallEl.style.backgroundColor = state.wallColor;
+        }
+
+        function renderMockupOptions() {
+            // Sizes
+            document.getElementById('options-sizes').innerHTML = config.sizes.map(s => `
+                <button onclick="setOption('size', '${s.id}')" class="border rounded-xl p-4 flex flex-col items-center justify-center gap-1 transition-all ${state.size === s.id ? 'border-zinc-900 bg-zinc-900 text-white shadow-md' : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300'}">
+                    <span class="text-lg font-bold">${s.desc}</span>
+                    <span class="text-xs opacity-80">${s.label}</span>
+                    <span class="text-sm font-medium mt-1">${s.price}</span>
+                </button>
+            `).join('');
+
+            // Supports
+            document.getElementById('options-supports').innerHTML = config.supports.map(s => `
+                <label onclick="setOption('support', '${s}')" class="flex items-center justify-between p-4 border rounded-xl cursor-pointer transition-all ${state.support === s ? 'border-zinc-900 bg-zinc-50 shadow-sm' : 'border-zinc-200 hover:border-zinc-300 bg-white'}">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full border flex items-center justify-center ${state.support === s ? 'border-zinc-900' : 'border-zinc-300'}">
+                            ${state.support === s ? '<div class="w-2.5 h-2.5 bg-zinc-900 rounded-full"></div>' : ''}
+                        </div>
+                        <span class="font-medium text-sm">${s}</span>
+                    </div>
+                </label>
+            `).join('');
+
+            // Finishes
+            document.getElementById('options-finishes').innerHTML = config.finishes.map(f => `
+                <button onclick="setOption('finish', '${f}')" class="border rounded-xl py-3 px-4 text-sm font-medium transition-all ${state.finish === f ? 'border-zinc-900 bg-zinc-900 text-white' : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50'}">
+                    ${f}
+                </button>
+            `).join('');
+
+            // Frames
+            document.getElementById('options-frames').innerHTML = config.frames.map(f => `
+                <label onclick="setOption('frame', '${f}')" class="flex items-center justify-between p-3 border rounded-xl cursor-pointer transition-all ${state.frame === f ? 'border-zinc-900 bg-zinc-50' : 'border-zinc-200 hover:border-zinc-300 bg-white'}">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full border flex items-center justify-center ${state.frame === f ? 'border-zinc-900' : 'border-zinc-300'}">
+                            ${state.frame === f ? '<div class="w-2 h-2 bg-zinc-900 rounded-full"></div>' : ''}
+                        </div>
+                        <span class="font-medium text-sm">${f}</span>
+                    </div>
+                </label>
+            `).join('');
+
+            // Visibility
+            document.getElementById('options-visibility').innerHTML = config.visibilityOptions.map(v => {
+                const isActive = state.visibility === v.id;
+                const isOrange = v.color === 'orange';
+                
+                let containerClass = 'border-zinc-200 hover:border-zinc-300 bg-white';
+                let iconBg = 'bg-zinc-100 text-zinc-500';
+                let radioBorder = 'border-zinc-300';
+                let radioDot = '';
+                
+                if(isActive) {
+                    if(isOrange) {
+                        containerClass = 'border-orange-500 shadow-md bg-orange-50/30';
+                        iconBg = 'bg-orange-500 text-white shadow-lg';
+                        radioBorder = 'border-orange-500';
+                        radioDot = '<div class="w-2.5 h-2.5 bg-orange-500 rounded-full"></div>';
+                    } else {
+                        containerClass = 'border-zinc-900 shadow-md bg-white';
+                        iconBg = 'bg-zinc-900 text-white';
+                        radioBorder = 'border-zinc-900';
+                        radioDot = '<div class="w-2.5 h-2.5 bg-zinc-900 rounded-full"></div>';
+                    }
+                } else if(isOrange && isActive) { // logic simplified
+                    iconBg = 'bg-orange-50 text-orange-500';
+                }
+
+                return `
+                <label onclick="setOption('visibility', '${v.id}')" class="relative flex items-center p-4 border rounded-xl cursor-pointer transition-all overflow-hidden ${containerClass}">
+                    <div class="relative z-10 flex items-center gap-4 w-full">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${iconBg}">
+                            <i data-lucide="${v.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-zinc-900">${v.id}</h4>
+                            <p class="text-xs text-zinc-600">${v.desc}</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${radioBorder}">
+                            ${radioDot}
+                        </div>
+                    </div>
+                </label>
+                `;
+            }).join('') + `
+                <div class="relative flex items-center p-4 border border-zinc-200 rounded-xl transition-all overflow-hidden opacity-60 bg-zinc-50 cursor-not-allowed">
+                    <div class="relative z-10 flex items-center gap-4 w-full">
+                        <div class="w-10 h-10 rounded-full bg-zinc-200 text-zinc-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-zinc-900 flex items-center gap-2">Marketplace <span class="bg-zinc-200 text-zinc-600 text-[10px] px-2 py-0.5 rounded-full uppercase font-bold tracking-wider">V2</span></h4>
+                            <p class="text-xs text-zinc-500">Vente encadrée avec commissions</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Wall Colors
+            document.getElementById('wall-color-buttons').innerHTML = config.wallColors.map(c => `
+                <button onclick="setOption('wallColor', '${c.hex}')" title="${c.name}" class="w-8 h-8 rounded-full border-2 transition-transform hover:scale-110 ${state.wallColor === c.hex ? 'border-zinc-900 scale-110 shadow-md' : 'border-white shadow-sm'}" style="background-color: ${c.hex === 'transparent' ? '#f4f4f5' : c.hex}">
+                    ${c.hex === 'transparent' ? '<div class="w-full h-full rounded-full border border-zinc-200" style="background: linear-gradient(to top right, #e4e4e7, #ffffff)"></div>' : ''}
+                </button>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function handleCheckout() {
+            state.artworks.unshift({
+                img: state.selectedImage,
+                sn: state.serialNumber,
+                date: 'Aujourd\'hui',
+                status: 'En préparation',
+                visibility: state.visibility
+            });
+            alert('Redirection vers le Checkout Stripe (Non inclus dans la démo)');
+            navigateTo('profile');
+        }
+
+        // --- PROFIL ---
+        function setProfileTab(tab) {
+            state.profileTab = tab;
+            ['historique', 'commandes'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const content = document.getElementById(`profile-content-${t}`);
+                if(t === tab) {
+                    btn.classList.add('border-zinc-900', 'text-zinc-900');
+                    btn.classList.remove('border-transparent', 'text-zinc-500');
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-zinc-900', 'text-zinc-900');
+                    btn.classList.add('border-transparent', 'text-zinc-500');
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderProfile() {
+            document.getElementById('profile-artist-name').textContent = state.artistName || "Artiste Inconnu";
+            if(state.avatarImg) {
+                document.getElementById('profile-avatar-img').src = state.avatarImg;
+                document.getElementById('profile-avatar-img').classList.remove('hidden');
+                document.getElementById('profile-avatar-icon').classList.add('hidden');
+            }
+            document.getElementById('profile-artworks-count').textContent = state.artworks.length;
+
+            const grid = document.getElementById('profile-artworks-grid');
+            const list = document.getElementById('profile-orders-list');
+
+            if(state.artworks.length > 0) {
+                grid.innerHTML = state.artworks.map(art => `
+                    <div class="bg-white border border-zinc-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-[4/3] bg-zinc-100 relative group">
+                            <img src="${art.img}" alt="Ma création" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-zinc-900 shadow-sm flex items-center gap-1.5">
+                                ${art.visibility === 'Publiable' 
+                                    ? '<i data-lucide="globe" class="w-3 h-3 text-orange-500"></i> Œuvre publique' 
+                                    : '<i data-lucide="lock" class="w-3 h-3 text-zinc-500"></i> Œuvre privée'}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-6">
+                                <div>
+                                    <h3 class="font-bold text-zinc-900 text-lg">Sans titre</h3>
+                                    <p class="text-sm text-zinc-500">Créé ${art.date}</p>
+                                </div>
+                                <span class="bg-zinc-100 text-zinc-600 text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-zinc-200">${art.sn}</span>
+                            </div>
+                            <button class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl text-sm font-bold transition-colors shadow-md flex justify-center items-center gap-2">
+                                <i data-lucide="refresh-ccw" class="w-4 h-4"></i> Recommandation de reprint
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                list.innerHTML = state.artworks.map(art => `
+                    <div class="bg-white border border-zinc-200 p-6 rounded-2xl flex items-center gap-6 shadow-sm">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                            <img src="${art.img}" class="w-full h-full object-cover" alt="Commande" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="font-bold text-lg">Commande #${art.sn.split('-')[2]}</h3>
+                                    <p class="text-sm text-zinc-500">Passée ${art.date.toLowerCase()} • Format ${state.size} • ${state.support} • ${state.finish}</p>
+                                </div>
+                                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3 h-3"></i> ${art.status}
+                                </span>
+                            </div>
+                            <div class="w-full bg-zinc-100 rounded-full h-2 mt-4">
+                                <div class="bg-orange-500 h-2 rounded-full w-1/3"></div>
+                            </div>
+                            <div class="flex justify-between text-xs font-medium text-zinc-400 mt-2">
+                                <span class="text-zinc-900">Validée</span>
+                                <span>Impression</span>
+                                <span>Expédition</span>
+                                <span>Livrée</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                const emptyState = `
+                    <div class="col-span-full relative overflow-hidden text-center py-24 rounded-3xl border border-zinc-200 bg-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=1200" class="absolute inset-0 w-full h-full object-cover opacity-[0.03] grayscale pointer-events-none" alt="" />
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-20 h-20 bg-zinc-50 rounded-full flex items-center justify-center mb-6 shadow-inner border border-zinc-100">
+                                <i data-lucide="palette" class="w-10 h-10 text-zinc-300"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-zinc-900 mb-3 tracking-tight">Votre galerie est vide</h3>
+                            <p class="text-zinc-500 mb-8 max-w-sm">Vous n'avez pas encore généré d'œuvre. Lancez-vous dans votre première création.</p>
+                            <button onclick="navigateTo('studio')" class="px-8 py-4 bg-zinc-900 text-white rounded-full font-bold hover:bg-zinc-800 transition-transform hover:scale-105 shadow-xl flex items-center gap-2">
+                                <i data-lucide="wand-2" class="w-5 h-5"></i> Aller au Studio IA
+                            </button>
+                        </div>
+                    </div>`;
+                grid.innerHTML = emptyState;
+                list.innerHTML = '<p class="text-zinc-500">Aucune commande en cours.</p>';
+            }
+            lucide.createIcons();
+        }
+
+        // --- INITIALISATION DONNÉES STATIQUES ---
+        function initStaticData() {
+            // Suggestions Studio
+            const suggestions = ["Abstrait minimaliste", "Photo réaliste", "Peinture à l'huile", "Couleurs chaudes", "Urbain moderne"];
+            document.getElementById('prompt-suggestions').innerHTML = suggestions.map(s => 
+                `<button onclick="setPromptSuggestion('${s}')" class="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-600 rounded-full text-xs font-medium transition-colors">${s}</button>`
+            ).join('');
+
+            // Home Gallery
+            const homeGallery = [
+                { author: 'Luma_01', img: 'https://images.unsplash.com/photo-1549887534-1541e9326642?auto=format&fit=crop&q=80&w=600' },
+                { author: 'Studio Nova', img: 'https://images.unsplash.com/photo-1506815444479-bfdb1e967123?auto=format&fit=crop&q=80&w=600' },
+                { author: 'Alex_Art', img: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&q=80&w=600' },
+                { author: 'Emma.C', img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=600' }
+            ];
+            document.getElementById('home-gallery-grid').innerHTML = homeGallery.map(item => `
+                <div class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300" onclick="navigateTo('studio')">
+                    <img src="${item.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Oeuvre" />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <p class="text-white font-bold mb-3">Par ${item.author}</p>
+                        <button class="w-full py-3 bg-white text-zinc-900 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-zinc-100 shadow-lg">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i> Créer dans ce style
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Hub Gallery
+            const hubGallery = [
+                { author: 'Luma_01', style: 'Abstrait', img: 'https://images.unsplash.com/photo-1549887534-1541e9326642?auto=format&fit=crop&q=80&w=600', likes: 124 },
+                { author: 'Studio Nova', style: 'Urbain', img: 'https://images.unsplash.com/photo-1506815444479-bfdb1e967123?auto=format&fit=crop&q=80&w=600', likes: 89 },
+                { author: 'Alex_Art', style: 'Minimaliste', img: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&q=80&w=600', likes: 256 },
+                { author: 'Emma.C', style: 'Photo Réaliste', img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=600', likes: 42 },
+                { author: 'Dardart_Official', style: 'Contemporain', img: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&q=80&w=600', likes: 890 },
+                { author: 'Atelier Vert', style: 'Nature', img: 'https://images.unsplash.com/photo-1518998053401-b23086eb24fb?auto=format&fit=crop&q=80&w=600', likes: 112 },
+                { author: 'Vision_Z', style: 'Géométrique', img: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=600', likes: 334 },
+                { author: 'Luma_01', style: 'Peinture', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600', likes: 56 }
+            ];
+            document.getElementById('gallery-grid').innerHTML = hubGallery.map(item => `
+                <div class="group flex flex-col gap-3">
+                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img src="${item.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Oeuvre" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <button onclick="navigateTo('studio')" class="w-full py-3 bg-white/90 backdrop-blur-sm text-zinc-900 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                <i data-lucide="wand-2" class="w-4 h-4"></i> Créer dans ce style
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1 mt-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center text-xs font-bold shadow-sm">${item.author.charAt(0)}</div>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-zinc-900 leading-tight">${item.author}</span>
+                                <span class="text-xs text-zinc-500">${item.style}</span>
+                            </div>
+                        </div>
+                        <button class="flex items-center gap-1.5 text-zinc-500 hover:text-orange-500 transition-colors">
+                            <i data-lucide="heart" class="w-4 h-4"></i> <span class="text-xs font-medium">${item.likes}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Collections
+            const categories = [
+                { title: 'Noir & Blanc', desc: 'L\'élégance intemporelle', img: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Mode', desc: 'Style et avant-garde', img: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Ville', desc: 'L\'énergie urbaine', img: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Portrait', desc: 'Capturer l\'âme', img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Paysage', desc: 'Fenêtre sur le monde', img: 'https://images.unsplash.com/photo-1506744626753-1fa28f670136?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Sport', desc: 'Le mouvement en action', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Voyage', desc: 'Évasion garantie', img: 'https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Animaux', desc: 'Beauté sauvage', img: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&q=80&w=800' },
+                { title: 'Abstrait', desc: 'Formes et couleurs libres', img: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&q=80&w=800' }
+            ];
+            document.getElementById('collections-grid').innerHTML = categories.map(cat => `
+                <div class="group relative h-[350px] rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300" onclick="navigateTo('studio')">
+                    <img src="${cat.img}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${cat.title}" />
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+                        <h3 class="text-2xl font-bold mb-1">${cat.title}</h3>
+                        <p class="text-white/80 font-medium mb-4">${cat.desc}</p>
+                        <div class="flex items-center gap-2 text-sm font-bold opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            Créer dans cet univers <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Abonnements
+            const plans = [
+                {
+                    name: "DÉCOUVERTE", price: "0€", period: "/mois",
+                    description: "Pour découvrir la création IA et imprimer vos premières œuvres.",
+                    features: ["Champ de saisie prompt assisté", "Styles prédéfinis", "Génération de 2 à 4 variantes", "Bouton 'Relancer'"],
+                    cta: "Commencer gratuitement", icon: "user",
+                    img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800",
+                    highlight: false
+                },
+                {
+                    name: "ARTISTE", price: "14€", period: "/mois",
+                    description: "Passez en ARTISTE pour créer sans limite et exprimer votre style.",
+                    features: ["Générations illimitées", "Image to Image", "Page publique"],
+                    cta: "Devenir Artiste", icon: "palette",
+                    img: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&q=80&w=800",
+                    highlight: true
+                }
+            ];
+            document.getElementById('abonnements-grid').innerHTML = plans.map(plan => `
+                <div class="relative rounded-3xl flex flex-col h-full transition-all duration-300 overflow-hidden ${plan.highlight ? 'bg-zinc-900 text-white shadow-2xl scale-100 md:scale-105 z-10 border-none' : 'bg-white border border-zinc-200 text-zinc-900 hover:shadow-xl'}">
+                    <div class="h-32 w-full relative shrink-0">
+                        <img src="${plan.img}" class="absolute inset-0 w-full h-full object-cover" alt="" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/20"></div>
+                        <div class="absolute bottom-4 left-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg backdrop-blur-md flex items-center justify-center text-white ${plan.highlight ? 'bg-orange-500/80 shadow-lg' : 'bg-white/20'}">
+                                <i data-lucide="${plan.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white tracking-tight">${plan.name}</h3>
+                        </div>
+                        ${plan.highlight ? '<div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">Recommandé</div>' : ''}
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="mb-6">
+                            <div class="flex items-baseline gap-1 mb-4">
+                                <span class="text-4xl font-extrabold tracking-tight">${plan.price}</span>
+                                <span class="font-medium ${plan.highlight ? 'text-zinc-400' : 'text-zinc-500'}">${plan.period}</span>
+                            </div>
+                            <p class="text-sm ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}">${plan.description}</p>
+                        </div>
+                        <div class="flex-1 space-y-4 mb-8">
+                            ${plan.features.map(f => `
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 shrink-0 ${plan.highlight ? 'text-orange-500' : 'text-zinc-400'}"></i>
+                                    <span class="text-sm ${plan.highlight ? 'text-zinc-200' : 'text-zinc-600'}">${f}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button onclick="navigateTo('studio')" class="w-full py-4 rounded-xl font-bold transition-transform hover:scale-[1.02] flex items-center justify-center gap-2 ${plan.highlight ? 'bg-orange-500 text-white shadow-lg hover:bg-orange-600' : 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200'}">
+                            ${plan.cta}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Avantages PRO
+            const proFeatures = [
+                { icon: 'grid', title: 'Gestion multi-projets', desc: 'Organisez vos œuvres par chantier (ex: "Hôtel Marseille", "Bureaux Paris") avec accès collaboratif pour vos équipes.' },
+                { icon: 'maximize-2', title: 'Mockups sur-mesure', desc: 'Projetez l\'œuvre directement sur les plans 3D ou les photos réelles des murs de vos clients pour faciliter la vente.' },
+                { icon: 'globe', title: 'Droits commerciaux', desc: 'Toutes les œuvres créées avec le compte Studio+ incluent une licence d\'exploitation commerciale complète pour la refacturation.' },
+                { icon: 'award', title: 'Tarifs dégressifs & Facturation', desc: 'Bénéficiez de remises sur les commandes en volume, avec paiement sur facture et gestion de la TVA intracommunautaire.' }
+            ];
+            document.getElementById('pro-features').innerHTML = `
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">Conçu pour les pros.</h2>
+                    <p class="text-zinc-500 text-lg">Des outils exclusifs pour maîtriser la direction artistique de vos projets de A à Z.</p>
+                </div>
+                <div class="space-y-6">
+                    ${proFeatures.map(f => `
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="${f.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-zinc-900">${f.title}</h3>
+                                <p class="text-zinc-500 text-sm">${f.desc}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Sug. names pour Avat'Art
+            document.getElementById('suggested-names').innerHTML = config.suggestedNames.map(name => `
+                <button onclick="setArtistNameQuick('${name}')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors">${name}</button>
+            `).join('');
+
+            renderMockupOptions();
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initStaticData();
+            lucide.createIcons();
+        });
+
+    </script>
+</body>
+</html>
